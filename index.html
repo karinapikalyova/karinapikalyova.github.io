@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=24">
-  <link rel="stylesheet" href="assets/css/bookshelf.css?v=33">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202214720">
+  <link rel="stylesheet" href="assets/css/bookshelf.css?v=20261202214720">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -59,6 +59,24 @@
       "https://www.linkedin.com/in/karinapikalyova/"
     ]
   }
+  </script>
+  <script>
+    /* Browsers (Safari especially) can keep serving an old copy of this page
+       after an update. Ask the server for the current build number, bypassing
+       every cache, and if it differs from this page's, load the current page
+       once. */
+    (function () {
+      var BUILD = "20261202214720";
+      fetch("version.json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (v) {
+          if (!v || v.build === BUILD) return;
+          var key = "reloaded-" + v.build;
+          try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+          location.replace(location.pathname + "?build=" + v.build + location.hash);
+        })
+        .catch(function () {});
+    })();
   </script>
 </head>
 <body>
@@ -95,10 +113,6 @@
       <div class="hero__text">
         <p class="eyebrow eyebrow--plain">Ph.D. in cheminformatics · Generative AI for molecular design</p>
         <h1>Karina Pikalyova</h1>
-        <p class="tagline">
-          <span><em class="hl hl--blue">Unapologetically bold</em> chemoinformatician.</span>
-          <span>I build <em class="hl hl--lavender">AI solutions</em> to accelerate <em class="hl hl--yellow">drug discovery</em>.</span>
-        </p>
         <p>I am a cheminformatician focusing on the design of different drug modalities (small molecules, linear and macrocyclic peptides) with generative AI &amp; building interpretable maps of chemical, protein, and genomic spaces that link structure to activity or phenotype.</p>
         <p>I hold a PhD in cheminformatics from the University of Strasbourg (highest honors, Johannes Kepler thesis prize), where I worked with Prof. A. Varnek, Dr. A. Orlov &amp; Dr. T. Akhmetshin. Most recently, I was a Research AI Engineer at Alysophil, focusing on the development &amp; deployment of Generative AI solutions for molecular design.</p>
         <div class="links">
@@ -376,7 +390,7 @@
   </footer>
 
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="assets/js/bookshelf.js?v=36"></script>
-  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/bookshelf.js?v=20261202214720"></script>
+  <script src="assets/js/main.js?v=20261202214720"></script>
 </body>
 </html>
