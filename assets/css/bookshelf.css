@@ -65,7 +65,9 @@
   transform-style: preserve-3d;
   --pull: calc(var(--pulln) * var(--k, 1) * 1px);
   transform: translateZ(0) rotateY(90deg);   /* stowed: spine to the reader */
-  transition: transform .55s ease;
+  /* No transition here, ever. The take-out is a script-driven animation on
+     this element; a CSS transition on the same property outranks animations in
+     the cascade and would hijack the move whenever the hover state flipped. */
 }
 .book:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 
@@ -74,8 +76,10 @@
 .book:hover,
 .book:not([data-state="rest"]) { will-change: transform; }
 
-/* A nudge forward on hover, as long as the book is still on the shelf */
-.book[data-state="rest"]:hover { transform: translateZ(26px) rotateY(90deg); }
+/* The hover nudge lives on the slot, a different element from the one the
+   take-out animates, so the two can never compete for the same transform. */
+.book-slot { transition: transform .35s ease; }
+.book-slot:hover:not(.is-busy) { transform: translateZ(22px); }
 
 .face {
   position: absolute; top: 0; left: 0;
@@ -163,21 +167,6 @@
 
 /* ---------- the four moves ---------- */
 
-/* --shift slides the book along the shelf as it comes out, so a book near
-   an edge presents itself fully inside the frame instead of running off it. */
-@keyframes book-show {
-  0%   { transform: translateX(0) translateZ(0) rotateY(90deg); }
-  55%  { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(90deg); }
-  100% { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
-}
-@keyframes book-show-away {
-  0%   { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
-  55%  { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(90deg); }
-  100% { transform: translateX(0) translateZ(0) rotateY(90deg); }
-}
-
-.book.is-show      { animation: book-show 1.25s ease both; }
-.book.is-show-away { animation: book-show-away .85s ease both; }
 
 /* ---------- caption under the shelf ---------- */
 
@@ -199,10 +188,9 @@
   .shelf + .shelf { margin-top: 44px; }
 }
 
+/* Reduced motion: the script places books without animating them, and the
+   hover nudge is dropped. */
 @media (prefers-reduced-motion: reduce) {
-  .book, .book.is-show, .book.is-show-away {
-    animation: none; transition: none;
-  }
-  .book[data-state="front"] { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
-  .book[data-state="rest"]:hover { transform: translateZ(0) rotateY(90deg); }
+  .book-slot { transition: none; }
+  .book-slot:hover:not(.is-busy) { transform: none; }
 }

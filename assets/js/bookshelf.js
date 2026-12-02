@@ -163,10 +163,10 @@ const poseRest = () => "translateX(0) translateZ(0) rotateY(90deg)";
 const poseOut = (shift, pull, deg) =>
   `translateX(${shift}px) translateZ(${pull}px) rotateY(${deg}deg)`;
 
-function move(el, frames, ms, settle) {
+function move(el, frames, ms, settle, done) {
   if (el._move) { el._move.cancel(); el._move = null; }
 
-  if (REDUCED.matches) { el.style.transform = settle; return; }
+  if (REDUCED.matches) { el.style.transform = settle; done?.(); return; }
 
   const anim = el.animate(frames, { duration: ms, easing: "ease", fill: "both" });
   el._move = anim;
@@ -175,10 +175,12 @@ function move(el, frames, ms, settle) {
     el.style.transform = settle;         // hold the pose without an animation
     anim.cancel();
     el._move = null;
+    done?.();
   }).catch(() => {});                     // cancelled, nothing to settle
 }
 
 function takeOut(el, shift, pull) {
+  el.parentElement.classList.add("is-busy");   // no hover nudge while it is out
   el.style.transform = "";
   move(el, [
     { transform: poseRest(),               offset: 0 },
@@ -192,7 +194,7 @@ function putAway(el, shift, pull) {
     { transform: poseOut(shift, pull, 0),  offset: 0 },
     { transform: poseOut(shift, pull, 90), offset: 0.55 },
     { transform: poseRest(),               offset: 1 }
-  ], 820, "");                            // "" hands the pose back to the stylesheet
+  ], 820, "", () => el.parentElement.classList.remove("is-busy"));
 }
 
 
