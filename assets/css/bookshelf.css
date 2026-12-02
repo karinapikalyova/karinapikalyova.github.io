@@ -173,7 +173,7 @@
 .shelf__stage { position: relative; z-index: 0; }
 .shelf__caption {
   position: relative; z-index: 2;      /* always in front of the books */
-  margin-top: 34px; min-height: 42px;
+  margin-top: 76px; min-height: 42px;   /* clear of a book held out in front */
   font-size: 14px; color: var(--muted);
 }
 .shelf__caption strong { color: var(--text); font-weight: 600; }

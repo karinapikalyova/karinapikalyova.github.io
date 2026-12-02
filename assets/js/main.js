@@ -83,3 +83,22 @@ const PILLS = [
     });
   });
 })();
+
+/* In-page links scroll without writing #section into the address bar, so the
+   address always reads https://karinapikalyova.github.io */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+});
+
+/* someone arriving on an old link with #section still lands there, then the
+   address is tidied */
+if (location.hash) {
+  addEventListener("load", () => history.replaceState(null, "", location.pathname));
+}
