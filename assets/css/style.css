@@ -124,18 +124,21 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.75; flex-shrink: 0; }
 /* Statement line under the name: roman for the plain words, italic serif for
    the emphasised ones, a couple of which take a colour (set in main.js). */
 .tagline {
-  font-size: clamp(25px, 3.3vw, 38px);
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  max-width: 20ch;
-  margin: 18px 0 26px;
+  font-size: clamp(18px, 1.9vw, 23px);
+  line-height: 1.35;
+  margin: 16px 0 28px;
 }
+/* each statement sits on its own line, with air between them */
+.tagline span { display: block; }
+.tagline span + span { margin-top: .5em; }
 .tagline em {
   font-family: ui-serif, Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
 }
-.tagline .hl { color: var(--hl, var(--text)); }
+.tagline .hl--blue     { color: #2f5bf0; }
+.tagline .hl--lavender { color: #a870dd; }
+.tagline .hl--yellow   { color: #d9a81f; }
 .hero__photo img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 1; border-radius: 50%; object-fit: cover;

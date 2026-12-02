@@ -221,14 +221,15 @@ function initShelf(shelf, host) {
   };
 
   /* Coming forward magnifies the book and pushes it outward from the centre of
-     the stage, so one near either end would hang off the page. Work out exactly
-     how far along the row it has to slide to land inside the viewport.
+     the stage, so one near either end would hang off the page. Worked out ahead
+     of time (on load and on resize) rather than on click: measuring during the
+     click forced a synchronous layout, which is the hitch you could feel.
 
      A point at depth `pull` projects away from the perspective origin by
      `grow`, so for a book centred at cx with half-width hw:
          projected edge = origin + (cx + shift - origin) * grow  ±  hw * grow
      Solving that for the left and right bounds gives the shift below. */
-  const presentShift = (entry) => {
+  const measure = (entry) => {
     const PERSPECTIVE = 3400;
     /* reads */
     const stage = section.querySelector(".shelf__stage").getBoundingClientRect();
@@ -276,7 +277,6 @@ function initShelf(shelf, host) {
       });
 
       if (state === "rest") {
-        presentShift(entry);
         takeOut(entry.el, entry.shift, entry.pull);
         entry.el.dataset.state = "front";
         open = entry;
@@ -290,6 +290,11 @@ function initShelf(shelf, host) {
   });
 
   host.appendChild(section);
+
+  const measureAll = () => entries.forEach(measure);
+  requestAnimationFrame(measureAll);
+  addEventListener("resize", measureAll);
+  section.addEventListener("shelf:panned", measureAll);
 }
 
 /* A shelf that scrolls has to clip, and a clipped stage swallows any book
@@ -348,7 +353,10 @@ function pannable(shelf) {
     apply();
   });
   const release = () => {
-    if (from && from.moved) stage.dataset.draggedAt = String(performance.now());
+    if (from && from.moved) {
+      stage.dataset.draggedAt = String(performance.now());
+      shelf.dispatchEvent(new CustomEvent("shelf:panned"));
+    }
     from = null;
     stage.classList.remove("is-dragging");
   };

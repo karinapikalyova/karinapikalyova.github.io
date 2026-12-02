@@ -83,15 +83,3 @@ const PILLS = [
     });
   });
 })();
-
-/* The two highlighted words in the tagline each take one of the site's colours,
-   picked afresh on every visit. */
-(function paintTagline() {
-  const hues = ["#3b4ea8", "#a8243a", "#14624f", "#c75a1c", "#6a2b63", "#108a8f", "#2f8fd0", "#7d9a2b"];
-  const spots = document.querySelectorAll(".tagline .hl");
-  const pool = [...hues];
-  spots.forEach(el => {
-    const i = Math.floor(Math.random() * pool.length);
-    el.style.setProperty("--hl", pool.splice(i, 1)[0]);
-  });
-})();
