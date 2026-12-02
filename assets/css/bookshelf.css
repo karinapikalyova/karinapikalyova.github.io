@@ -1,0 +1,201 @@
+/* ------------------------------------------------------------------
+   Interactive bookshelf.
+
+   The pull-out / rotate / flip sequence follows the behaviour of
+   https://github.com/mawise/bookshelf (MIT, (c) 2024 mawise), studied as
+   an animation reference. A book rests rotated 90deg so only its spine
+   faces the reader; selecting it travels forward on Z first, then turns.
+   ------------------------------------------------------------------ */
+
+.shelves { margin-top: 8px; }
+
+.shelf + .shelf { margin-top: 56px; }
+
+.shelf__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 18px;
+}
+
+/* The stage owns the perspective; books are laid out in a flex row and
+   each sits in a slot as wide as the book is thick. */
+.shelf__stage {
+  perspective: 3400px;
+  perspective-origin: 50% 38%;
+  overflow: visible;          /* any clipping here eats the pulled-out book */
+  padding: 30px 12px 0;
+}
+
+/* The run of books is narrower than the stage and centred in it, so the
+   outermost books have somewhere to come out into. */
+.shelf__unit {
+  width: max-content;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.shelf__stage.is-pannable { cursor: grab; }
+.shelf__stage.is-dragging { cursor: grabbing; user-select: none; }
+
+.shelf__row {
+  display: flex; align-items: flex-end; gap: 4px;
+  transform-style: preserve-3d;
+  /* set by the scroll handler; pivots on the baseline the books stand on */
+  transform: rotateX(var(--tilt, 0deg));
+  transform-origin: center bottom;
+  min-height: calc(410px * var(--k, 1));
+}
+
+/* ---------- one book ---------- */
+
+.book-slot {
+  --t: calc(var(--tn) * var(--k, 1) * 1px);
+  --w: calc(var(--wn) * var(--k, 1) * 1px);
+  --h: calc(var(--hn) * var(--k, 1) * 1px);
+  position: relative;
+  width: var(--t); height: var(--h);
+  transform-style: preserve-3d;
+  flex: 0 0 auto;
+}
+
+.book {
+  position: absolute; top: 0;
+  left: calc((var(--t) - var(--w)) / 2);
+  width: var(--w); height: var(--h);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  transform-style: preserve-3d;
+  --pull: calc(var(--pulln) * var(--k, 1) * 1px);
+  transform: translateZ(0) rotateY(90deg);   /* stowed: spine to the reader */
+  transition: transform .55s ease;
+}
+.book:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+/* A nudge forward on hover, as long as the book is still on the shelf */
+.book[data-state="rest"]:hover { transform: translateZ(26px) rotateY(90deg); }
+
+.face {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.face--front { transform: translateZ(calc(var(--t) / 2)); border-radius: 1px 3px 3px 1px; }
+.face--back  { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); border-radius: 1px 3px 3px 1px; }
+
+.face--spine,
+.face--pages {
+  left: calc(50% - var(--t) / 2);
+  width: var(--t);
+}
+.face--spine { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.face--pages { transform: rotateY(90deg)  translateZ(calc(var(--w) / 2)); }
+.face--top {
+  height: var(--t); width: 100%;
+  top: calc(50% - var(--t) / 2); left: 0;
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+
+/* ---------- surfaces ---------- */
+
+/* The spine is the book: one flat colour, rounded at the head, with the author
+   set small in italic above the title, both reading bottom to top. */
+.face--spine {
+  background: var(--spine);
+  color: var(--ink);
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 22px 0;
+  border-radius: 5px 5px 2px 2px;
+}
+.spine__text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex; align-items: baseline; gap: 14px;
+  max-height: 100%;
+  padding-bottom: 2px;
+}
+.spine__author {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-style: italic; font-size: 11px; opacity: .72;
+  line-height: 1.4;
+  max-height: 58%; overflow: hidden;
+}
+.spine__title {
+  font-size: 14px; font-weight: 500; letter-spacing: .005em;
+  line-height: 1.35;
+  max-height: 100%; overflow: hidden;
+}
+
+.face--front {
+  background: var(--spine); color: var(--ink);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 20px;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: inset 22px 0 24px -22px rgba(0,0,0,.35);
+}
+.cover__title { font-size: 17px; font-weight: 600; line-height: 1.25; }
+.cover__rule { height: 1px; background: currentColor; opacity: .3; margin: 12px 0; }
+.cover__author {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-style: italic; font-size: 12.5px; opacity: .8;
+}
+
+.face--back {
+  background: var(--spine); color: var(--ink);
+  border-radius: 5px 2px 2px 5px;
+}
+
+/* page block at the fore-edge */
+.face--pages {
+  background: repeating-linear-gradient(90deg, #faf7f0 0 1px, #e2dbcc 1px 2.4px);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.1);
+}
+.face--top {
+  background: repeating-linear-gradient(90deg, #faf7f0 0 1px, #e5decf 1px 2.4px);
+}
+
+/* ---------- the four moves ---------- */
+
+/* --shift slides the book along the shelf as it comes out, so a book near
+   an edge presents itself fully inside the frame instead of running off it. */
+@keyframes book-show {
+  0%   { transform: translateX(0) translateZ(0) rotateY(90deg); }
+  55%  { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(90deg); }
+  100% { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
+}
+@keyframes book-show-away {
+  0%   { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
+  55%  { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(90deg); }
+  100% { transform: translateX(0) translateZ(0) rotateY(90deg); }
+}
+
+.book.is-show      { animation: book-show 1.25s ease both; }
+.book.is-show-away { animation: book-show-away .85s ease both; }
+
+/* ---------- caption under the shelf ---------- */
+
+.shelf__caption {
+  margin-top: 18px; min-height: 42px;
+  font-size: 14px; color: var(--muted);
+}
+.shelf__caption strong { color: var(--text); font-weight: 600; }
+.shelf__caption a {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: 10px; font-size: 13px;
+}
+.shelf__hint {
+  font-size: 13px; color: var(--muted); margin: 0 0 4px;
+}
+
+@media (max-width: 860px) {
+  .shelf__row { min-height: 250px; }
+  .shelf + .shelf { margin-top: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book, .book.is-show, .book.is-show-away {
+    animation: none; transition: none;
+  }
+  .book[data-state="front"] { transform: translateX(var(--shift, 0px)) translateZ(var(--pull)) rotateY(0deg); }
+  .book[data-state="rest"]:hover { transform: translateZ(0) rotateY(90deg); }
+}
