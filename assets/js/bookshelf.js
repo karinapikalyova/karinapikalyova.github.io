@@ -154,7 +154,7 @@ function esc(s) {
 
 function play(el, cls) {
   el.classList.remove("is-show", "is-show-away");
-  void el.offsetWidth;                 // restart the animation
+  el.getAnimations().forEach(a => a.cancel());
   if (cls) el.classList.add(cls);
 }
 
@@ -193,10 +193,10 @@ function initShelf(shelf, host) {
      Solving that for the left and right bounds gives the shift below. */
   const presentShift = (entry) => {
     const PERSPECTIVE = 3400;
+    /* reads */
     const stage = section.querySelector(".shelf__stage").getBoundingClientRect();
     const slot = entry.slot.getBoundingClientRect();
     const k = Number(getComputedStyle(section).getPropertyValue("--k")) || 1;
-
     const pull = Number(entry.el.style.getPropertyValue("--pulln")) * k;
     const grow = PERSPECTIVE / (PERSPECTIVE - pull);
     const hw = (Number(entry.slot.style.getPropertyValue("--wn")) * k * grow) / 2;
@@ -327,13 +327,19 @@ function tilt(shelf) {
   const MAX = 11;                       // degrees at the extremes
   let queued = false;
 
+  let last = null;
   const update = () => {
     queued = false;
+    if (shelf.querySelector('.book:not([data-state="rest"])')) return;  // a book is out
     const r = shelf.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;                    // off screen
     const centre = r.top + r.height / 2;
     const offset = (centre - innerHeight / 2) / innerHeight;   // -1 above … +1 below
     const deg = Math.max(-1, Math.min(1, offset * 1.6)) * MAX;
-    row.style.setProperty("--tilt", `${deg.toFixed(2)}deg`);
+    const rounded = deg.toFixed(1);
+    if (rounded === last) return;
+    last = rounded;
+    row.style.setProperty("--tilt", `${rounded}deg`);
   };
 
   const onScroll = () => {
