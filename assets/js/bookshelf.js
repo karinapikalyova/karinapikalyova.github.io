@@ -152,10 +152,47 @@ function esc(s) {
   return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-function play(el, cls) {
-  el.classList.remove("is-show", "is-show-away");
-  el.getAnimations().forEach(a => a.cancel());
-  if (cls) el.classList.add(cls);
+/* One animation object per book, owned here. CSS classes plus keyframes could
+   leave a stale animation running — throttled in a background tab, say — which
+   then replayed the turn when the page came back. This cannot: starting a new
+   move cancels the old one outright, and when a move finishes its end state is
+   written as a plain transform with no animation left behind. */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
+
+const poseRest = () => "translateX(0) translateZ(0) rotateY(90deg)";
+const poseOut = (shift, pull, deg) =>
+  `translateX(${shift}px) translateZ(${pull}px) rotateY(${deg}deg)`;
+
+function move(el, frames, ms, settle) {
+  if (el._move) { el._move.cancel(); el._move = null; }
+
+  if (REDUCED.matches) { el.style.transform = settle; return; }
+
+  const anim = el.animate(frames, { duration: ms, easing: "ease", fill: "both" });
+  el._move = anim;
+  anim.finished.then(() => {
+    if (el._move !== anim) return;        // superseded by a later click
+    el.style.transform = settle;         // hold the pose without an animation
+    anim.cancel();
+    el._move = null;
+  }).catch(() => {});                     // cancelled, nothing to settle
+}
+
+function takeOut(el, shift, pull) {
+  el.style.transform = "";
+  move(el, [
+    { transform: poseRest(),               offset: 0 },
+    { transform: poseOut(shift, pull, 90), offset: 0.55 },
+    { transform: poseOut(shift, pull, 0),  offset: 1 }
+  ], 1150, poseOut(shift, pull, 0));
+}
+
+function putAway(el, shift, pull) {
+  move(el, [
+    { transform: poseOut(shift, pull, 0),  offset: 0 },
+    { transform: poseOut(shift, pull, 90), offset: 0.55 },
+    { transform: poseRest(),               offset: 1 }
+  ], 820, "");                            // "" hands the pose back to the stylesheet
 }
 
 
@@ -179,7 +216,7 @@ function initShelf(shelf, host) {
   let open = null;   // the entry currently off the shelf
 
   const putBack = (entry) => {
-    play(entry.el, "is-show-away");
+    putAway(entry.el, entry.shift || 0, entry.pull || 0);
     entry.el.dataset.state = "rest";
   };
 
@@ -210,7 +247,8 @@ function initShelf(shelf, host) {
     const hi = (R - origin) / grow - hw + origin - cx;   // and <= this
     const shift = lo > 0 ? lo : (hi < 0 ? hi : 0);
 
-    entry.el.style.setProperty("--shift", `${Math.round(shift)}px`);
+    entry.shift = Math.round(shift);
+    entry.pull = Math.round(pull);
   };
 
   const describe = (entry) => {
@@ -239,7 +277,7 @@ function initShelf(shelf, host) {
 
       if (state === "rest") {
         presentShift(entry);
-        play(entry.el, "is-show");
+        takeOut(entry.el, entry.shift, entry.pull);
         entry.el.dataset.state = "front";
         open = entry;
         describe(entry);
