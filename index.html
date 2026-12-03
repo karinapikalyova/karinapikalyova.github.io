@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202215306">
-  <link rel="stylesheet" href="assets/css/bookshelf.css?v=20261202215306">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261203185313">
+  <link rel="stylesheet" href="assets/css/bookshelf.css?v=20261203185313">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -68,7 +68,7 @@
     (function () {
       /* if this load came from the refresh below, put the clean address back */
       if (/[?&]build=/.test(location.search)) history.replaceState(null, "", location.pathname);
-      var BUILD = "20261202215306";
+      var BUILD = "20261203185313";
       fetch("version.json", { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (v) {
@@ -392,7 +392,7 @@
   </footer>
 
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="assets/js/bookshelf.js?v=20261202215306"></script>
-  <script src="assets/js/main.js?v=20261202215306"></script>
+  <script src="assets/js/bookshelf.js?v=20261203185313"></script>
+  <script src="assets/js/main.js?v=20261203185313"></script>
 </body>
 </html>
