@@ -43,9 +43,40 @@ code, markup, styles or assets are used here. Everything in this project was
 written independently; only the visual idea is shared, and this credit is given
 as a courtesy rather than as a licence obligation.
 
+## Icons — Lucide (ISC)
+
+The ten icons in `assets/js/icons.js` are taken unchanged from Lucide
+v0.460.0 (https://lucide.dev) and bundled locally, so no visitor's browser
+contacts a third-party server. Lucide's licence is reproduced in full:
+
+```
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+## Fonts — Inter and JetBrains Mono (SIL Open Font License 1.1)
+
+`assets/fonts/` holds the Latin and Latin Extended subsets of
+[Inter](https://rsms.me/inter/) (© The Inter Project Authors) and
+[JetBrains Mono](https://www.jetbrains.com/lp/mono/) (© The JetBrains Mono
+Project Authors), served from this site rather than from Google, so visitors'
+IP addresses are not sent to Google. Both are licensed under the SIL Open Font
+License 1.1, which permits use, embedding and redistribution:
+<https://openfontlicense.org>.
+
 ## Everything else
 
-- [Lucide](https://lucide.dev) icons — ISC licence, loaded from a CDN.
-- [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
-  — SIL Open Font License 1.1, served by Google Fonts.
-- Site content, text, photograph and remaining code: © Karina Pikalyova.
+Site content, text, photograph and remaining code: © Karina Pikalyova.
