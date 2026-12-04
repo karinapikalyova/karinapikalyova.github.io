@@ -11,34 +11,20 @@ const SHELVES = [
     id: "chemistry",
     label: "Chemistry & cheminformatics",
     books: [
-      { title: "Understanding Deep Learning", author: "Simon J. D. Prince", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/123239819-understanding-deep-learning" },
-      { title: "Supramolecular Chemistry", author: "Jonathan W. Steed & Jerry L. Atwood", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/7722282-supramolecular-chemistry" },
-      { title: "Chemical Principles: The Quest for Insight", author: "Peter Atkins, Loretta Jones & Leroy Laverman", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/324495.Chemical_Principles" },
-      { title: "Molecular Quantum Mechanics", author: "Peter W. Atkins & Ronald S. Friedman", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/390203.Molecular_Quantum_Mechanics" },
-      { title: "Shriver & Atkins' Inorganic Chemistry", author: "Peter Atkins, Tina Overton, Jonathan Rourke, Mark Weller & Fraser Armstrong", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/12711182-shriver-atkins-inorganic-chemistry" },
-      { title: "Physical Chemistry", author: "Peter Atkins, Julio de Paula & James Keeler", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/515511.Physical_Chemistry" },
-      { title: "Organic Chemistry", author: "Jonathan Clayden, Nick Greeves & Stuart Warren", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/1957892.Organic_Chemistry" },
-      { title: "The Practice of Medicinal Chemistry", author: "Camille Georges Wermuth (ed.)", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/5291380-the-practice-of-medicinal-chemistry" },
-      { title: "Chemoinformatics: A Textbook", author: "Johann Gasteiger & Thomas Engel", format: "textbook", pages: null,
-        url: null },
-      { title: "Applied Chemoinformatics", author: "Thomas Engel & Johann Gasteiger", format: "textbook", pages: null,
-        url: null },
-      { title: "An Introduction to Chemoinformatics", author: "Andrew R. Leach & Valerie J. Gillet", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/884363" },
-      { title: "Molecular Descriptors for Chemoinformatics", author: "Roberto Todeschini & Viviana Consonni", format: "textbook", pages: null,
-        url: null },
-      { title: "Chemoinformatics for Drug Discovery", author: "J\u00fcrgen Bajorath (ed.)", format: "textbook", pages: null,
-        url: null },
-      { title: "General Chemistry", author: "Donald A. McQuarrie, Peter A. Rock & Ethan B. Gallogly", format: "textbook", pages: null,
-        url: "https://www.goodreads.com/book/show/25228577" }
+      { title: "Understanding Deep Learning", author: "Simon J. D. Prince", format: "textbook", pages: null },
+      { title: "Supramolecular Chemistry", author: "Jonathan W. Steed & Jerry L. Atwood", format: "textbook", pages: null },
+      { title: "Chemical Principles: The Quest for Insight", author: "Peter Atkins, Loretta Jones & Leroy Laverman", format: "textbook", pages: null },
+      { title: "Molecular Quantum Mechanics", author: "Peter W. Atkins & Ronald S. Friedman", format: "textbook", pages: null },
+      { title: "Shriver & Atkins' Inorganic Chemistry", author: "Peter Atkins, Tina Overton, Jonathan Rourke, Mark Weller & Fraser Armstrong", format: "textbook", pages: null },
+      { title: "Physical Chemistry", author: "Peter Atkins, Julio de Paula & James Keeler", format: "textbook", pages: null },
+      { title: "Organic Chemistry", author: "Jonathan Clayden, Nick Greeves & Stuart Warren", format: "textbook", pages: null },
+      { title: "The Practice of Medicinal Chemistry", author: "Camille Georges Wermuth (ed.)", format: "textbook", pages: null },
+      { title: "Chemoinformatics: A Textbook", author: "Johann Gasteiger & Thomas Engel", format: "textbook", pages: null },
+      { title: "Applied Chemoinformatics", author: "Thomas Engel & Johann Gasteiger", format: "textbook", pages: null },
+      { title: "An Introduction to Chemoinformatics", author: "Andrew R. Leach & Valerie J. Gillet", format: "textbook", pages: null },
+      { title: "Molecular Descriptors for Chemoinformatics", author: "Roberto Todeschini & Viviana Consonni", format: "textbook", pages: null },
+      { title: "Chemoinformatics for Drug Discovery", author: "J\u00fcrgen Bajorath (ed.)", format: "textbook", pages: null },
+      { title: "General Chemistry", author: "Donald A. McQuarrie, Peter A. Rock & Ethan B. Gallogly", format: "textbook", pages: null }
     ]
   }
 ];
@@ -48,19 +34,13 @@ const SHELVES = [
     id: "everything-else",
     label: "Everything else",
     books: [
-      { title: "To Kill a Mockingbird", author: "Harper Lee", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/2657.To_Kill_a_Mockingbird" },
-      { title: "Martin Eden", author: "Jack London", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/929782.Martin_Eden" },
-      { title: "Pride and Prejudice", author: "Jane Austen", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/1885.Pride_and_Prejudice" },
-      { title: "Tuesdays with Morrie", author: "Mitch Albom", format: "pocket", pages: null, url: null },
-      { title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/54898389" },
-      { title: "Skin in the Game", author: "Nassim Nicholas Taleb", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/36064445-skin-in-the-game" },
-      { title: "1984", author: "George Orwell", format: "trade", pages: null,
-        url: "https://www.goodreads.com/book/show/5470" }
+      { title: "To Kill a Mockingbird", author: "Harper Lee", format: "trade", pages: null },
+      { title: "Martin Eden", author: "Jack London", format: "trade", pages: null },
+      { title: "Pride and Prejudice", author: "Jane Austen", format: "trade", pages: null },
+      { title: "Tuesdays with Morrie", author: "Mitch Albom", format: "pocket", pages: null },
+      { title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", format: "trade", pages: null },
+      { title: "Skin in the Game", author: "Nassim Nicholas Taleb", format: "trade", pages: null },
+      { title: "1984", author: "George Orwell", format: "trade", pages: null }
     ]
   }
 */
@@ -256,10 +236,8 @@ function initShelf(shelf, host) {
 
   const describe = (entry) => {
     if (!entry) { caption.innerHTML = ""; return; }
-    const { title, author, url } = entry.book;
-    caption.innerHTML = `<strong>${esc(title)}</strong> &middot; ${esc(author)}` +
-      (url ? ` <a href="${url}" target="_blank" rel="noopener">Goodreads <i data-lucide="arrow-up-right"></i></a>` : "");
-    if (window.lucide) lucide.createIcons();
+    const { title, author } = entry.book;
+    caption.innerHTML = `<strong>${esc(title)}</strong> &middot; ${esc(author)}`;
   };
 
   entries.forEach(entry => {
