@@ -361,3 +361,11 @@ a.linkrow:hover .linkrow__arrow { transform: translateX(3px); }
 @media (max-width: 860px) {
   .skills dt { margin-top: 20px; }
 }
+
+/* ---------- Impressum ---------- */
+.impressum { min-height: 50vh; }
+.impressum h1 { margin-bottom: 28px; }
+.impressum p { line-height: 1.7; }
+.impressum a { color: var(--accent); text-decoration: none; }
+.impressum a:hover { text-decoration: underline; }
+.impressum hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }

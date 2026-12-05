@@ -16,10 +16,11 @@ BUILD=$(date +%Y%m%d%H%M%S)
 python3 -I - "$BUILD" <<'PY'
 import re, sys
 build = sys.argv[1]
-s = open("index.html").read()
-s = re.sub(r'(assets/(?:css|js)/[a-z]+\.(?:css|js))\?v=\d+', rf'\1?v={build}', s)
-s = re.sub(r'var BUILD = "\d+";', f'var BUILD = "{build}";', s)
-open("index.html", "w").write(s)
+for page in ("index.html", "impressum.html"):
+    s = open(page).read()
+    s = re.sub(r'(assets/(?:css|js)/[a-z]+\.(?:css|js))\?v=\d+', rf'\1?v={build}', s)
+    s = re.sub(r'var BUILD = "\d+";', f'var BUILD = "{build}";', s)
+    open(page, "w").write(s)
 open("version.json", "w").write('{ "build": "%s" }\n' % build)
 
 # tell search engines the page changed today, so they come back sooner
