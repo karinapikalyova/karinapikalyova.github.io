@@ -335,7 +335,6 @@ a.linkrow:hover .linkrow__arrow { transform: translateX(3px); }
   border-top: 1px solid var(--border); font-size: 13px; color: var(--muted);
 }
 .footer a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
-.footer a:hover { color: var(--accent); }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
