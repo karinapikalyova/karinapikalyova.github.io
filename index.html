@@ -22,9 +22,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/karina.webp">
 
-  <link rel="stylesheet" href="assets/css/fonts.css?v=20261205183030">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205183030">
-  <link rel="stylesheet" href="assets/css/bookshelf.css?v=20261205183030">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=20261225151400">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261225151400">
+  <link rel="stylesheet" href="assets/css/bookshelf.css?v=20261225151400">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -36,7 +36,8 @@
     "name": "Karina Pikalyova",
     "url": "https://karinapikalyova.github.io/",
     "image": "https://karinapikalyova.github.io/assets/img/karina.webp",
-    "jobTitle": "Cheminformatician",
+    "jobTitle": "Senior Research Scientist in Cheminformatics",
+    "worksFor": { "@type": "Organization", "name": "AstraZeneca" },
     "description": "Ph.D. in cheminformatics working on generative AI for the design of small molecules and peptides, and on interpretable maps of chemical, protein and genomic space.",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
@@ -66,7 +67,7 @@
     (function () {
       /* if this load came from the refresh below, put the clean address back */
       if (/[?&]build=/.test(location.search)) history.replaceState(null, "", location.pathname);
-      var BUILD = "20261205183030";
+      var BUILD = "20261225151400";
       fetch("version.json", { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (v) {
@@ -114,7 +115,7 @@
         <p class="eyebrow eyebrow--plain">Ph.D. in cheminformatics · Generative AI for molecular design</p>
         <h1>Karina Pikalyova</h1>
         <p>I am a cheminformatician focusing on the design of different drug modalities (small molecules, linear and macrocyclic peptides) with generative AI &amp; building interpretable maps of chemical, protein, and genomic spaces that link structure to activity or phenotype.</p>
-        <p>I hold a PhD in cheminformatics from the University of Strasbourg (highest honors, Johannes Kepler thesis prize), where I worked with Prof. A. Varnek, Dr. A. Orlov &amp; Dr. T. Akhmetshin. Most recently, I was a Research AI Engineer at Alysophil, focusing on the development &amp; deployment of Generative AI solutions for molecular design.</p>
+        <p>I hold a PhD in cheminformatics from the University of Strasbourg (highest honors, Johannes Kepler thesis prize), where I worked with Prof. A. Varnek, Dr. A. Orlov &amp; Dr. T. Akhmetshin. I am currently a Senior Research Scientist in Cheminformatics at AstraZeneca. Previously, I was a Research AI Engineer at Alysophil, focusing on the development &amp; deployment of Generative AI solutions for molecular design.</p>
         <div class="links">
           <a href="https://github.com/karinapikalyova"><i data-lucide="github"></i> GitHub</a>
           <a href="https://www.linkedin.com/in/karinapikalyova/"><i data-lucide="linkedin"></i> LinkedIn</a>
@@ -201,6 +202,13 @@
       </div>
 
       <ol class="timeline">
+        <li>
+          <span class="timeline__date">2026 - present</span>
+          <div>
+            <h3>Senior Research Scientist, Cheminformatics</h3>
+            <p class="muted">AstraZeneca</p>
+          </div>
+        </li>
         <li>
           <span class="timeline__date">2024 - 2026</span>
           <div>
@@ -389,8 +397,8 @@
     <a href="#top">Back to top <i data-lucide="arrow-up"></i></a>
   </footer>
 
-  <script src="assets/js/icons.js?v=20261205183030"></script>
-  <script src="assets/js/bookshelf.js?v=20261205183030"></script>
-  <script src="assets/js/main.js?v=20261205183030"></script>
+  <script src="assets/js/icons.js?v=20261225151400"></script>
+  <script src="assets/js/bookshelf.js?v=20261225151400"></script>
+  <script src="assets/js/main.js?v=20261225151400"></script>
 </body>
 </html>
